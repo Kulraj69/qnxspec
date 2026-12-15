@@ -40,6 +40,22 @@ Two separate claims, and the README keeps them apart on purpose:
 Status of claim 2 is recorded in `TARGET_PROOF.md`, and that file is the only place the claim
 is made.
 
+## How this connects to QNX 8
+
+The tool is a host-side developer tool, and its whole output is QNX 8 specific:
+
+- It encodes rules read from the QNX SDP 8.0 documentation, not generic RTOS folklore: the
+  256 priority levels and the unprivileged ceiling of 63 from the System Architecture page,
+  the partition budget rules, and the `SCHED_OTHER` warning from the Programmer's Guide.
+- What it writes is a QNX image build file in `mkifs` grammar plus the startup script that
+  goes with it: `[virtual=<cpu>]`, per-file `prio` and `partition` attributes, the
+  `[+script]` entry, and the search paths the QNX loader needs. That file is the input to
+  `mkifs`, the QNX build utility, for a QNX 8 system image.
+
+What it does not do: it was built and tested on the host, and no QNX toolchain was run in the
+environment where it was written. `TARGET_PROOF.md` records that plainly, and the target claim
+is not made until it changes.
+
 ## Usage
 
 ```bash
