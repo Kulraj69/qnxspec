@@ -1,0 +1,9 @@
+{
+  "target": "aarch64le",
+  "unprivileged_max": 63,
+  "partitions": {"system": 70, "realtime": 45},
+  "processes": [
+    {"name": "control", "path": "/proc/boot/control", "priority": 90, "policy": "fifo", "partition": "realtime"},
+    {"name": "logger", "path": "/proc/boot/logger", "priority": 10, "policy": "fifo", "partition": "ghost"}
+  ]
+}
