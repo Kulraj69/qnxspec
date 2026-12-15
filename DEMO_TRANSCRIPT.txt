@@ -1,0 +1,17 @@
+$ python3 qnxspec.py check examples/gateway.json
+ok: 2 process(es), 2 partition(s)
+
+$ python3 qnxspec.py build examples/gateway.json --out build
+wrote build/buildfile
+
+$ python3 qnxspec.py check examples/starving.json
+E_PARTITION_TOTAL [partitions]: partition budgets add up to 115% of CPU, which is more than the machine has
+E_PRIORITY_UNPRIVILEGED [control]: priority 90 is above the unprivileged ceiling of 63; without procnto -P=90 or a privileged process the thread runs below the priority you asked for
+E_PARTITION_UNKNOWN [logger]: process joins partition 'ghost', which the spec does not define
+refused: 3 error(s)
+(exit 1)
+
+$ python3 -m unittest discover -s tests
+Ran 16 tests in 0.046s
+
+OK
