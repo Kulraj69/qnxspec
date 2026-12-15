@@ -1,0 +1,10 @@
+{
+    "target": "aarch64le",
+    "unprivileged_max": 63,
+    "partitions": {"system": 70, "realtime": 30},
+    "search_paths": ["/proc/boot", "/usr/lib"],
+    "processes": [
+          {"name": "logger", "path": "/proc/boot/logger", "priority": 10, "policy": "fifo", "partition": "system", "args": ["-f", "/dev/shmem/log"]},
+          {"name": "control", "path": "/proc/boot/control", "priority": 40, "policy": "rr", "partition": "realtime"}
+    ]
+}
